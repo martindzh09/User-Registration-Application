@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // data for PostgreSQl JDBC driver
+    implementation("org.postgresql:postgresql:42.7.15")
+
+    // BCrypt for hashing password
+    // Source: https://mvnrepository.com/artifact/at.favre.lib/bcrypt
+    implementation("at.favre.lib:bcrypt:0.10.2")
+
+    // UI Theme
+    // Source: https://mvnrepository.com/artifact/com.formdev/flatlaf
+    implementation("com.formdev:flatlaf:3.8")
+}
+
+test {
+    useJUnitPlatform()
+}
